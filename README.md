@@ -85,7 +85,7 @@ http://localhost:3000
 
 - Network: zkSync Era Testnet
 - Chain ID: 312
-- Smart Contract: `0xc66729332bFF510ddD31492Dd888180cD5873B29`
+- Smart Contract: `Contract address`
 
 Make sure MetaMask is connected to the correct network.
 
