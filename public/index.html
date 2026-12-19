@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IdentityChain</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="./assets/logo.png" alt="IdentityChain">
+            <span>IdentityChain</span>
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+            <button class="nav-btn" data-page="identities" data-roles="Admin,HR,Employee">Identities</button>
+            <button class="nav-btn" data-page="access" data-roles="Admin,HR">Access</button>
+            <button class="nav-btn" data-page="verification" data-roles="Admin,HR,Employee">Verification</button>
+            <button class="nav-btn" data-page="users" data-roles="Admin">User Management</button>
+        </nav>
+        <div class="sidebar-wallet">
+            <button id="connectBtn">Connect MetaMask</button>
+            <p id="wallet">Not connected</p>
+            <p id="network">Network: Unknown</p>
+            <p id="role">Role: Unknown</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="dashboard" class="page active">
+            <div class="welcome">
+                <h1>Welcome to IdentityChain</h1>
+                <p>Secure employee identity management powered by blockchain.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Wallet</h3>
+                    <p id="dashboardWallet">Not connected</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Network</h3>
+                    <p id="dashboardNetwork">Unknown</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Your Role</h3>
+                    <p id="dashboardRole">Unknown</p>
+                </div>
+            </div>
+
+            <h2 class="quick-title">Quick Access</h2>
+
+            <div class="quick-grid">
+                <button data-page="identities" data-roles="Admin,HR,Employee">Identities</button>
+                <button data-page="access" data-roles="Admin,HR">Access</button>
+                <button data-page="verification" data-roles="Admin,HR,Employee">Verification</button>
+                <button data-page="users" data-roles="Admin">User Management</button>
+            </div>
+
+            <p id="status"></p>
+        </section>
+
+        <section id="identities" class="page">
+            <h1>Identity Management</h1>
+
+            <div class="panel" data-roles="Admin,HR">
+                <h2>Create Employee Identity</h2>
+                <input type="text" id="employeeAddress" placeholder="Employee wallet address">
+                <input type="file" id="documentFile">
+                <input type="password" id="encryptionKey" placeholder="Encryption password">
+                <button id="createIdentityBtn">Create Identity</button>
+                <p id="identityStatus"></p>
+                <p id="identityId"></p>
+            </div>
+
+            <div class="panel" data-roles="Admin,HR,Employee">
+                <h2>View Employee Identity</h2>
+                <input type="text" id="searchId" placeholder="Identity ID">
+                <button id="viewIdentityBtn">View Identity</button>
+                <div id="identityDetails"></div>
+            </div>
+
+            <div class="panel" data-roles="Admin,HR,Employee">
+                <h2>Find Identity by Wallet</h2>
+
+                <input
+                    type="text"
+                    id="lookupWallet"
+                    placeholder="Employee wallet address"
+                >
+
+                <button id="lookupWalletBtn">Find Identity</button>
+
+                <div id="walletIdentityDetails"></div>
+            </div>
+
+            <div class="panel" data-roles="Admin,HR">
+                <h2>Update Employee Identity</h2>
+                <input type="text" id="updateId" placeholder="Identity ID">
+                <input type="file" id="updateFile">
+                <input type="password" id="updatePassword" placeholder="Encryption password">
+                <button id="updateIdentityBtn">Update Identity</button>
+                <p id="updateStatus"></p>
+            </div>
+
+            <div class="panel" data-roles="Admin,HR,Employee">
+                <h2>Download Employee Document</h2>
+                <input type="text" id="downloadId" placeholder="Identity ID">
+                <input type="password" id="downloadPassword" placeholder="Encryption password">
+                <button id="downloadBtn">Download Document</button>
+                <p id="downloadStatus"></p>
+            </div>
+        </section>
+
+        <section id="access" class="page">
+            <h1>Access Management</h1>
+
+            <div class="panel" data-roles="Admin,HR">
+                <input type="text" id="accessId" placeholder="Identity ID">
+                <input type="text" id="accessAddress" placeholder="Wallet address">
+                <button id="grantAccessBtn">Grant Access</button>
+                <button id="revokeAccessBtn">Revoke Access</button>
+                <p id="accessStatus"></p>
+            </div>
+        </section>
+
+        <section id="verification" class="page">
+            <h1>Document Verification</h1>
+
+            <div class="panel" data-roles="Admin,HR,Employee">
+                <input type="text" id="verifyId" placeholder="Identity ID">
+                <input type="file" id="verifyFile">
+                <button id="verifyBtn">Verify Document</button>
+                <p id="verifyStatus"></p>
+            </div>
+        </section>
+
+        <section id="users" class="page">
+            <h1>User Management</h1>
+
+            <div class="panel" data-roles="Admin">
+                <h2>HR Management</h2>
+                <input type="text" id="hrAddress" placeholder="HR wallet address">
+                <button id="grantHRBtn">Grant HR Role</button>
+                <button id="revokeHRBtn">Revoke HR Role</button>
+                <p id="hrStatus"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
